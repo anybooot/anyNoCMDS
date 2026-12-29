@@ -63,7 +63,7 @@ hide_unknown_commands: false
 # When enabled, unauthenticated players can ONLY see and use commands in before-login.
 # After successful login, normal anyNoCMDS filtering is restored immediately.
 AuthMe:
-  enabled: true
+  enabled: false
   before-login:
     - login
     - register
