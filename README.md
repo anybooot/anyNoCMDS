@@ -184,7 +184,7 @@ mvn clean package
 The shaded JAR will be created at:
 
 ```text
-target/anyNoCMDS-1.0.0.jar
+target/anyNoCMDS-1.0.1.jar
 ```
 
 ---
