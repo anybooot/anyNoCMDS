@@ -42,6 +42,10 @@ public class ConfigCache {
     public boolean hideUnknownCommands = false;
     public boolean debug = false;
 
+    // AuthMe integration
+    public boolean authMeEnabled = false;
+    public final Set<String> authMeBeforeLogin = new HashSet<>();
+
     // Groups
     private final Map<String, CWGroup> groups = new LinkedHashMap<>();
 
@@ -90,6 +94,25 @@ public class ConfigCache {
         // Other settings
         hideUnknownCommands = config.getBoolean("hide_unknown_commands", false);
         debug = config.getBoolean("debug", false);
+
+        // AuthMe settings
+        authMeEnabled = config.getBoolean("AuthMe.enabled", false);
+        authMeBeforeLogin.clear();
+        List<String> beforeLoginList = config.getStringList("AuthMe.before-login");
+        for (String cmd : beforeLoginList) {
+            if (cmd == null) continue;
+            String normalized = cmd.trim().toLowerCase();
+            while (normalized.startsWith("/")) {
+                normalized = normalized.substring(1).trim();
+            }
+            if (!normalized.isEmpty()) {
+                int spaceIdx = normalized.indexOf(' ');
+                if (spaceIdx > 0) {
+                    normalized = normalized.substring(0, spaceIdx);
+                }
+                authMeBeforeLogin.add(normalized);
+            }
+        }
 
         // Load groups
         groups.clear();

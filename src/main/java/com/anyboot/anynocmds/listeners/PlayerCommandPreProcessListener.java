@@ -37,6 +37,16 @@ public class PlayerCommandPreProcessListener implements Listener {
         String commandLabel = CommandUtil.getCommandLabel(message);
 
         ConfigCache configCache = plugin.getConfigCache();
+
+        // AuthMe before-login restriction
+        if (plugin.isBeforeLoginRestricted(player)) {
+            if (!configCache.authMeBeforeLogin.contains(commandLabel)) {
+                event.setCancelled(true);
+                sendDeniedMessage(player, configCache, commandLabel);
+            }
+            return;
+        }
+
         Set<String> allowedCommands = getAllowedCommands(player);
 
         if (!allowedCommands.contains(commandLabel)) {

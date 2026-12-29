@@ -59,5 +59,16 @@ groups:
 # If true, commands not in any group's whitelist will be hidden from tab completion and /help
 hide_unknown_commands: false
 
+# Optional AuthMe Reloaded integration
+# When enabled, unauthenticated players can ONLY see and use commands in before-login.
+# After successful login, normal anyNoCMDS filtering is restored immediately.
+AuthMe:
+  enabled: true
+  before-login:
+    - login
+    - register
+    - l
+    - reg
+
 # Debug mode
 debug: false

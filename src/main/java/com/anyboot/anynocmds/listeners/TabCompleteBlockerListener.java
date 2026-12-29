@@ -45,6 +45,21 @@ public class TabCompleteBlockerListener implements Listener {
         }
 
         ConfigCache configCache = plugin.getConfigCache();
+
+        // AuthMe before-login restriction
+        if (plugin.isBeforeLoginRestricted(player)) {
+            if (commandEnd < 0) {
+                event.getCompletions().removeIf(cmd -> {
+                    String normalized = cmd.startsWith("/") ? cmd.substring(1).toLowerCase() : cmd.toLowerCase();
+                    return !configCache.authMeBeforeLogin.contains(normalized);
+                });
+            } else if (!configCache.authMeBeforeLogin.contains(commandLabel)) {
+                configCache.debug("Blocked pre-login tab completion for " + player.getName() + " on command: " + commandLabel);
+                event.setCancelled(true);
+            }
+            return;
+        }
+
         Set<String> allowedCommands = getAllowedCommands(player);
 
         if (!allowedCommands.contains(commandLabel)) {

@@ -29,6 +29,13 @@ public class PlayerCommandSendListener implements Listener {
         }
 
         ConfigCache configCache = plugin.getConfigCache();
+
+        // AuthMe before-login restriction: show exclusively commands in before-login
+        if (plugin.isBeforeLoginRestricted(player)) {
+            event.getCommands().removeIf(cmd -> !configCache.authMeBeforeLogin.contains(cmd.toLowerCase()));
+            return;
+        }
+
         Set<String> allowedCommands = getAllowedCommands(player);
 
         if (configCache.hideUnknownCommands) {
